@@ -1,6 +1,6 @@
 # Krikbuzz Live
 
-Real-time cricket match centre with live scoreboard, ball-by-ball feed, predictions (scored!), leaderboard, fan chat, and grounded "Ask the Match" — powered by WebSockets, SQLite and Gemini.
+Real-time cricket match centre with live scoreboard, ball-by-ball feed, predictions, leaderboard, fan chat, grounded Ask-the-Match, and a playable **Super Over Challenge** mini game — powered by WebSockets, SQLite and Gemini.
 
 ## Setup
 
@@ -29,14 +29,29 @@ Real-time cricket match centre with live scoreboard, ball-by-ball feed, predicti
 | Fan chat + moderation before persist | ✅ |
 | Ask the Match (grounded in DB facts) | ✅ |
 | Ball simulator (2.5s, loops forever) | ✅ |
+| **Super Over Challenge mini game** | ✅ |
+| Game leaderboard (persistent) | ✅ |
+| Profile stats (predictions, accuracy, games) | ✅ |
+| Admin simulator controls | ✅ |
 | Rate limiting, body limits, WS heartbeat | ✅ |
 | Mobile sidebar + responsive layout | ✅ |
+| Night Stadium Neon theme | ✅ |
 
 ## AI Usage Log
 
-- **Commentary** — Gemini 2.0 Flash Lite, one short sentence per ball. Runs async after the ball is persisted + broadcast so the live feed is never blocked by LLM latency. Falls back to a template list when the key is missing or the request times out (4s timeout).
-- **Ask the Match** — facts (score, wickets, over, ball, innings, target, recent balls) computed from SQLite in code, passed to Gemini with "answer only from facts". Falls back to a factual summary.
-- **Moderation** — regex blocklist first, then Gemini classification ("YES/NO"). Runs before the chat row is inserted; blocked messages return 422 and never hit the DB.
+- **Commentary** — Gemini 2.0 Flash Lite, one short sentence per ball. Async after persist + broadcast so the feed is never blocked. 4s timeout, template fallback.
+- **Ask the Match** — facts computed from SQLite in code, passed to Gemini with "answer only from facts". Fallback returns a factual summary.
+- **Moderation** — regex blocklist first, then Gemini YES/NO. Runs before the chat row is inserted; blocked returns 422 and never hits DB.
+
+## Super Over Challenge
+
+A timing-based mini cricket game. 6 balls. A marker sweeps across a track; hit SPACE or tap HIT when it crosses the green zone:
+- Perfect zone → 6 runs
+- Near zone → 4 runs
+- Outer zone → 2 runs
+- Else → dot ball
+
+Scores are saved to SQLite (`game_scores`) and ranked on the game leaderboard. Works on desktop (SPACE) and mobile (HIT button).
 
 ## Architecture
 
@@ -44,8 +59,8 @@ See `ARCHITECTURE.md` for the diagram, data model and trade-offs.
 
 ## What I'd do next
 
-- Multi-match support (match list + per-match WS rooms).
+- Multi-match support with per-match WS rooms.
 - Move commentary generation to a job queue with retries.
 - Replace SQLite with Postgres + Redis pub/sub for horizontal scaling.
 - Per-user prediction history + accuracy charts.
-- Push notifications for wickets.
+- WebRTC watch-party rooms for fans.

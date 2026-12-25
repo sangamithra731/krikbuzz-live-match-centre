@@ -18,12 +18,20 @@
       </div>
 
       <nav class="sidebar-nav">
-        <a class="nav-item" data-view="live" href="#/live"><span class="nav-ico">📊</span> Live</a>
+        <div class="nav-group-label">MATCH</div>
+        <a class="nav-item" data-view="live" href="#/live"><span class="nav-ico">📡</span> Live</a>
         <a class="nav-item" data-view="feed" href="#/feed"><span class="nav-ico">⚡</span> Ball by Ball</a>
         <a class="nav-item" data-view="predict" href="#/predict"><span class="nav-ico">🎯</span> Predict</a>
+
+        <div class="nav-group-label">PLAY</div>
+        <a class="nav-item" data-view="game" href="#/game"><span class="nav-ico">🕹️</span> Super Over</a>
+
+        <div class="nav-group-label">COMMUNITY</div>
         <a class="nav-item" data-view="leaderboard" href="#/leaderboard"><span class="nav-ico">🏆</span> Leaderboard</a>
         <a class="nav-item" data-view="chat" href="#/chat"><span class="nav-ico">💬</span> Fan Chat</a>
         <a class="nav-item" data-view="ask" href="#/ask"><span class="nav-ico">🤖</span> Ask the Match</a>
+
+        <div class="nav-group-label">YOU</div>
         <a class="nav-item" data-view="profile" href="#/profile"><span class="nav-ico">👤</span> Profile</a>
         <a class="nav-item" data-view="admin" href="#/admin" id="nav-admin" style="display:none"><span class="nav-ico">⚙️</span> Admin</a>
       </nav>
@@ -46,19 +54,24 @@
 
       <main class="content" id="content">
 
-        <!-- LIVE VIEW -->
+        <!-- LIVE -->
         <section class="view" id="view-live">
-          <div class="match-header card">
-            <div class="mh-left">
-              <div class="mh-title" id="match-title">India vs Australia</div>
-              <div class="mh-sub" id="match-venue">Wankhede Stadium, Mumbai</div>
+          <section class="card match-info">
+            <div class="mi-team">
+              <div class="mi-flag">🇮🇳</div>
+              <div><div class="mi-name">India</div><div class="mi-sub">Batting</div></div>
             </div>
-            <div class="mh-right">
-              <span class="chip" id="mh-innings">Innings 1</span>
-              <span class="chip chip-cyan" id="mh-crr">CRR 0.00</span>
-              <span class="chip chip-amber" id="mh-rrr" style="display:none">RRR 0.00</span>
+            <div class="mi-vs">VS</div>
+            <div class="mi-team">
+              <div class="mi-flag">🇦🇺</div>
+              <div><div class="mi-name">Australia</div><div class="mi-sub">Bowling</div></div>
             </div>
-          </div>
+            <div class="mi-meta">
+              <span>🏟️ Wankhede Stadium, Mumbai</span>
+              <span>🎲 Toss: India won, chose to bat</span>
+              <span>⏱️ T20 · 20 overs</span>
+            </div>
+          </section>
 
           <section id="scoreboard" class="card score-card">
             <div class="score-top">
@@ -67,11 +80,23 @@
                 <span class="score-sub" id="overs">0.0 ov</span>
               </div>
               <div class="score-meta">
+                <span id="mh-innings" class="chip">Innings 1</span>
+                <span id="mh-crr" class="chip chip-cyan">CRR 0.00</span>
+                <span id="mh-rrr" class="chip chip-amber" style="display:none">RRR 0.00</span>
                 <span id="target" class="chip chip-amber" style="display:none"></span>
               </div>
             </div>
             <div id="recent-balls" class="recent-balls"></div>
             <div id="status" class="status">Connecting...</div>
+          </section>
+
+          <section class="card this-over-card">
+            <div class="this-over-head">
+              <h2>This Over</h2>
+              <span class="over-label" id="this-over-label">Over 0</span>
+            </div>
+            <div id="this-over-balls" class="this-over-balls"></div>
+            <div id="live-commentary" class="live-commentary">Waiting for the first ball…</div>
           </section>
 
           <div class="grid-2">
@@ -84,13 +109,9 @@
               <div id="over-summary" class="over-summary"></div>
             </section>
           </div>
-
-          <section class="bottom-pitch" aria-hidden="true">
-            <div class="roaming-ball"></div>
-          </section>
         </section>
 
-        <!-- FEED VIEW -->
+        <!-- FEED -->
         <section class="view" id="view-feed" style="display:none">
           <section class="card">
             <div class="card-head">
@@ -104,7 +125,7 @@
           </section>
         </section>
 
-        <!-- PREDICT VIEW -->
+        <!-- PREDICT -->
         <section class="view" id="view-predict" style="display:none">
           <section class="card predict-card">
             <h2>Predict Next Over</h2>
@@ -117,20 +138,68 @@
             </div>
             <div id="prediction-status" class="pred-status"></div>
           </section>
-        </section>
 
-        <!-- LEADERBOARD VIEW -->
-        <section class="view" id="view-leaderboard" style="display:none">
           <section class="card">
-            <h2>Leaderboard</h2>
-            <ol id="leaderboard"></ol>
+            <h2>Top predictors this match</h2>
+            <div id="predict-top" class="predict-top"></div>
           </section>
         </section>
 
-        <!-- CHAT VIEW -->
+        <!-- GAME -->
+        <section class="view" id="view-game" style="display:none">
+          <section class="card game-card">
+            <div class="game-head">
+              <div>
+                <h2>Super Over Challenge</h2>
+                <p class="hint">Hit <strong>SPACE</strong> or tap <strong>HIT!</strong> when the marker crosses the green zone. 6 balls. Score as many runs as you can.</p>
+              </div>
+              <div class="game-scoreboard">
+                <div><span class="g-num" id="game-runs">0</span><span class="g-lbl">runs</span></div>
+                <div><span class="g-num" id="game-balls">0</span><span class="g-lbl">balls</span></div>
+              </div>
+            </div>
+
+            <div class="game-stage">
+              <div class="game-pitch">
+                <div class="game-ball" id="game-ball"></div>
+                <div class="game-bat" id="game-bat"></div>
+              </div>
+              <div class="timing-track" id="timing-track">
+                <div class="timing-zone" id="timing-zone"></div>
+                <div class="timing-marker" id="timing-marker"></div>
+              </div>
+              <div class="game-result" id="game-result">Press Start</div>
+            </div>
+
+            <div class="game-controls">
+              <button id="game-start">Start Super Over</button>
+              <button id="game-hit" style="display:none">HIT!</button>
+              <button id="game-submit" style="display:none">Submit score</button>
+            </div>
+
+            <div id="game-leaderboard" class="game-leaderboard"></div>
+          </section>
+        </section>
+
+        <!-- LEADERBOARD -->
+        <section class="view" id="view-leaderboard" style="display:none">
+          <section class="card">
+            <h2>Prediction Leaderboard</h2>
+            <ol id="leaderboard"></ol>
+          </section>
+          <section class="card">
+            <h2>Super Over Leaderboard</h2>
+            <div id="game-leaderboard-2"></div>
+          </section>
+        </section>
+
+        <!-- CHAT -->
         <section class="view" id="view-chat" style="display:none">
           <section class="card">
-            <h2>Fan Chat</h2>
+            <div class="chat-head">
+              <h2>Fan Chat</h2>
+              <span class="chat-meta" id="chat-meta">— fans online</span>
+            </div>
             <div id="chat-messages"></div>
             <form id="chat-form" class="input-row">
               <input id="chat-input" maxlength="200" placeholder="Say something..." />
@@ -139,10 +208,11 @@
           </section>
         </section>
 
-        <!-- ASK VIEW -->
+        <!-- ASK -->
         <section class="view" id="view-ask" style="display:none">
           <section class="card">
             <h2>Ask the Match</h2>
+            <div id="ask-history" class="ask-history"></div>
             <form id="ask-form" class="input-row">
               <input id="ask-input" placeholder="What's the score?" />
               <button type="submit">Ask</button>
@@ -157,7 +227,7 @@
           </section>
         </section>
 
-        <!-- PROFILE VIEW -->
+        <!-- PROFILE -->
         <section class="view" id="view-profile" style="display:none">
           <section class="card profile-card">
             <div class="profile-head" id="profile-head"></div>
@@ -167,7 +237,7 @@
           </section>
         </section>
 
-        <!-- ADMIN VIEW -->
+        <!-- ADMIN -->
         <section class="view" id="view-admin" style="display:none">
           <section class="card">
             <h2>Simulator controls</h2>

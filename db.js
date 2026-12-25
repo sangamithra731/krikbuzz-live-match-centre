@@ -99,6 +99,16 @@ db.exec(`
     wickets INTEGER DEFAULT 0,
     target INTEGER DEFAULT 0
   );
+  CREATE TABLE IF NOT EXISTS game_scores (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    match_id TEXT NOT NULL,
+    runs INTEGER NOT NULL,
+    sixes INTEGER DEFAULT 0,
+    fours INTEGER DEFAULT 0,
+    balls INTEGER NOT NULL,
+    created_at INTEGER DEFAULT (unixepoch())
+  );
 `);
 
 export function seedAdmin() {

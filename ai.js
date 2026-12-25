@@ -10,6 +10,8 @@ const FALLBACK_COMMENTARY = [
   'Slower ball, mistimed to mid-wicket.',
   'Edged and taken! Big wicket.',
   'Slog swept into the crowd for six!',
+  'Dot ball, pressure building.',
+  'Quick single, good running.',
 ];
 
 async function callGemini(prompt, maxTokens = 80) {

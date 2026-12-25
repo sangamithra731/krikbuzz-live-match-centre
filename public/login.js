@@ -5,14 +5,14 @@ const $ = (id) => document.getElementById(id);
 function applyMode() {
   if (mode === 'signup') {
     $('form-title').textContent = 'Create your account';
-    $('form-sub').textContent = 'Join the match centre — predict, chat and ask.';
+    $('form-sub').textContent = 'Join the match centre — predict, chat and play.';
     $('name-field').style.display = '';
     $('submit-btn').textContent = 'Sign up';
     $('switch-text').textContent = 'Already have an account?';
     $('switch-link').textContent = 'Sign in';
   } else {
     $('form-title').textContent = 'Welcome back';
-    $('form-sub').textContent = 'Sign in to predict, chat and ask the match.';
+    $('form-sub').textContent = 'Sign in to predict, chat and play the Super Over.';
     $('name-field').style.display = 'none';
     $('submit-btn').textContent = 'Sign in';
     $('switch-text').textContent = 'New here?';
