@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krikbuzz Live</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🏏</span>
+        <div>
+          <div class="brand-name">Krikbuzz</div>
+          <div class="brand-sub">Match Centre</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item" data-view="live" href="#/live"><span class="nav-ico">📊</span> Live</a>
+        <a class="nav-item" data-view="feed" href="#/feed"><span class="nav-ico">⚡</span> Ball by Ball</a>
+        <a class="nav-item" data-view="predict" href="#/predict"><span class="nav-ico">🎯</span> Predict</a>
+        <a class="nav-item" data-view="leaderboard" href="#/leaderboard"><span class="nav-ico">🏆</span> Leaderboard</a>
+        <a class="nav-item" data-view="chat" href="#/chat"><span class="nav-ico">💬</span> Fan Chat</a>
+        <a class="nav-item" data-view="ask" href="#/ask"><span class="nav-ico">🤖</span> Ask the Match</a>
+        <a class="nav-item" data-view="profile" href="#/profile"><span class="nav-ico">👤</span> Profile</a>
+        <a class="nav-item" data-view="admin" href="#/admin" id="nav-admin" style="display:none"><span class="nav-ico">⚙️</span> Admin</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="sidebar-user" class="sidebar-user"></div>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menu-btn" aria-label="Menu">☰</button>
+        <div class="topbar-title">
+          <h1 id="page-title">Krikbuzz Live</h1>
+          <span class="live-badge"><span class="dot"></span>LIVE</span>
+        </div>
+        <div id="conn-status" class="conn-status">connecting…</div>
+        <div id="auth-bar" class="auth-bar"></div>
+      </header>
+
+      <main class="content" id="content">
+
+        <!-- LIVE VIEW -->
+        <section class="view" id="view-live">
+          <div class="match-header card">
+            <div class="mh-left">
+              <div class="mh-title" id="match-title">India vs Australia</div>
+              <div class="mh-sub" id="match-venue">Wankhede Stadium, Mumbai</div>
+            </div>
+            <div class="mh-right">
+              <span class="chip" id="mh-innings">Innings 1</span>
+              <span class="chip chip-cyan" id="mh-crr">CRR 0.00</span>
+              <span class="chip chip-amber" id="mh-rrr" style="display:none">RRR 0.00</span>
+            </div>
+          </div>
+
+          <section id="scoreboard" class="card score-card">
+            <div class="score-top">
+              <div class="score-main">
+                <span id="score">0/0</span>
+                <span class="score-sub" id="overs">0.0 ov</span>
+              </div>
+              <div class="score-meta">
+                <span id="target" class="chip chip-amber" style="display:none"></span>
+              </div>
+            </div>
+            <div id="recent-balls" class="recent-balls"></div>
+            <div id="status" class="status">Connecting...</div>
+          </section>
+
+          <div class="grid-2">
+            <section class="card">
+              <h2>Run Rate Chart</h2>
+              <div id="worm" class="worm"></div>
+            </section>
+            <section class="card">
+              <h2>Over Summary</h2>
+              <div id="over-summary" class="over-summary"></div>
+            </section>
+          </div>
+
+          <section class="bottom-pitch" aria-hidden="true">
+            <div class="roaming-ball"></div>
+          </section>
+        </section>
+
+        <!-- FEED VIEW -->
+        <section class="view" id="view-feed" style="display:none">
+          <section class="card">
+            <div class="card-head">
+              <h2>Ball by Ball</h2>
+              <label class="toggle">
+                <input type="checkbox" id="autoscroll-toggle" checked />
+                <span>Auto-scroll</span>
+              </label>
+            </div>
+            <div id="feed"></div>
+          </section>
+        </section>
+
+        <!-- PREDICT VIEW -->
+        <section class="view" id="view-predict" style="display:none">
+          <section class="card predict-card">
+            <h2>Predict Next Over</h2>
+            <p class="hint" id="predict-hint">Login to predict the next over's runs.</p>
+            <div class="predict-context" id="predict-context"></div>
+            <div id="prediction-buttons">
+              <button data-bucket="0-5"><span>0-5</span><small>tight over</small></button>
+              <button data-bucket="6-10"><span>6-10</span><small>steady</small></button>
+              <button data-bucket="11+"><span>11+</span><small>big over</small></button>
+            </div>
+            <div id="prediction-status" class="pred-status"></div>
+          </section>
+        </section>
+
+        <!-- LEADERBOARD VIEW -->
+        <section class="view" id="view-leaderboard" style="display:none">
+          <section class="card">
+            <h2>Leaderboard</h2>
+            <ol id="leaderboard"></ol>
+          </section>
+        </section>
+
+        <!-- CHAT VIEW -->
+        <section class="view" id="view-chat" style="display:none">
+          <section class="card">
+            <h2>Fan Chat</h2>
+            <div id="chat-messages"></div>
+            <form id="chat-form" class="input-row">
+              <input id="chat-input" maxlength="200" placeholder="Say something..." />
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </section>
+
+        <!-- ASK VIEW -->
+        <section class="view" id="view-ask" style="display:none">
+          <section class="card">
+            <h2>Ask the Match</h2>
+            <form id="ask-form" class="input-row">
+              <input id="ask-input" placeholder="What's the score?" />
+              <button type="submit">Ask</button>
+            </form>
+            <div id="ask-answer" class="ask-answer"></div>
+            <div class="ask-suggestions" id="ask-suggestions">
+              <button type="button" data-q="What's the score?">What's the score?</button>
+              <button type="button" data-q="How many wickets have fallen?">How many wickets?</button>
+              <button type="button" data-q="What happened in the last over?">Last over?</button>
+              <button type="button" data-q="What is the target?">Target?</button>
+            </div>
+          </section>
+        </section>
+
+        <!-- PROFILE VIEW -->
+        <section class="view" id="view-profile" style="display:none">
+          <section class="card profile-card">
+            <div class="profile-head" id="profile-head"></div>
+            <div class="profile-stats" id="profile-stats"></div>
+            <h2 style="margin-top:20px">Recent predictions</h2>
+            <div id="profile-recent"></div>
+          </section>
+        </section>
+
+        <!-- ADMIN VIEW -->
+        <section class="view" id="view-admin" style="display:none">
+          <section class="card">
+            <h2>Simulator controls</h2>
+            <p class="hint">Admin only. Pause the ball simulator or force a wicket for testing.</p>
+            <div class="admin-row">
+              <button id="sim-pause">Pause</button>
+              <button id="sim-resume">Resume</button>
+              <button id="sim-wicket">Force wicket</button>
+            </div>
+            <div id="admin-status" class="pred-status"></div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

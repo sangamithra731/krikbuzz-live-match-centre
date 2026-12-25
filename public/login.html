@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Krikbuzz — Live Cricket Match Centre</title>
+  <link rel="stylesheet" href="/login.css" />
+</head>
+<body>
+  <div class="hero-page">
+    <!-- NAV -->
+    <nav class="hero-nav">
+      <div class="hero-logo">
+        <span class="logo-mark">K</span>
+        <span class="logo-text">Krikbuzz</span>
+      </div>
+      <div class="hero-links">
+        <a href="/">Live</a>
+        <a href="#auth-section">Sign in</a>
+        <a href="/login?mode=signup">Sign up</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+
+      <div class="hero-left">
+        <div class="hero-kicker">INDIA'S LIVE MATCH CENTRE</div>
+        <h1 class="hero-title">
+          CRICKET<br />
+          <span class="accent">MATCH</span><br />
+          CENTRE
+        </h1>
+        <p class="hero-desc">
+          Every ball. Every run. Every fan. Real-time scores, AI commentary,
+          predictions and chat — built for the way India watches cricket.
+        </p>
+        <div class="hero-cta">
+          <a href="/login?mode=signup" class="btn-lime">Sign up free</a>
+          <a href="/" class="btn-ghost">Watch live →</a>
+        </div>
+        <div class="hero-meta">
+          <div><strong>2.5s</strong><span>ball interval</span></div>
+          <div><strong>AI</strong><span>commentary</span></div>
+          <div><strong>Live</strong><span>WebSocket</span></div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-number">01</div>
+        <svg class="batsman" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="250" cy="360" rx="180" ry="38" fill="#10b981" />
+          <ellipse cx="250" cy="352" rx="150" ry="28" fill="#34d399" />
+          <rect x="120" y="250" width="6" height="70" rx="3" fill="#f5d76e" />
+          <rect x="130" y="250" width="6" height="70" rx="3" fill="#f5d76e" />
+          <rect x="140" y="250" width="6" height="70" rx="3" fill="#f5d76e" />
+          <path d="M60 330 C120 250 220 220 340 200" stroke="#d4af37" stroke-width="10" stroke-linecap="round" opacity="0.65" />
+          <g>
+            <path d="M220 300 L250 300 L240 350 L215 350 Z" fill="#0a2a1c" />
+            <path d="M255 300 L285 300 L295 350 L265 350 Z" fill="#0a2a1c" />
+            <path d="M215 210 Q250 190 285 210 L280 300 L220 300 Z" fill="#0c3324" />
+            <path d="M230 225 L180 200 L165 215 L215 245 Z" fill="#0c3324" />
+            <path d="M270 225 L315 195 L330 212 L285 245 Z" fill="#0c3324" />
+            <circle cx="250" cy="180" r="24" fill="#f2c9a0" />
+            <path d="M226 176 Q250 150 274 176 L274 184 Q250 168 226 184 Z" fill="#05130c" />
+            <rect x="300" y="120" width="16" height="110" rx="8" transform="rotate(35 308 175)" fill="#f5d76e" />
+            <rect x="296" y="190" width="10" height="40" rx="5" transform="rotate(35 301 210)" fill="#d4af37" />
+          </g>
+          <g class="ball-group">
+            <circle class="ball" cx="0" cy="0" r="11" fill="#ef4444" />
+            <circle class="ball-shine" cx="-3" cy="-3" r="3" fill="#ffb3b3" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section class="auth-section" id="auth-section">
+      <div class="auth-card">
+        <h2 id="form-title">Welcome back</h2>
+        <p class="sub" id="form-sub">Sign in to predict, chat and ask the match.</p>
+
+        <form id="auth-form">
+          <div class="field" id="name-field" style="display:none">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your display name" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="submit-btn" class="btn-lime full">Sign in</button>
+        </form>
+
+        <div class="error" id="error"></div>
+
+        <div class="switch">
+          <span id="switch-text">New here?</span>
+          <a href="#" id="switch-link">Create an account</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PITCH STRIP -->
+    <section class="pitch-strip" aria-hidden="true">
+      <div class="pitch-inner">
+        <div class="stump"></div>
+        <div class="stump"></div>
+        <div class="stump"></div>
+        <div class="roaming-ball"></div>
+        <div class="pitch-shadow"></div>
+      </div>
+      <div class="strip-caption">LIVE · BALL BY BALL · AI COMMENTARY</div>
+    </section>
+  </div>
+
+  <script src="/login.js"></script>
+</body>
+</html>
